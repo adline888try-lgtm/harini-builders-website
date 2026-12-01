@@ -1,0 +1,513 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Harini Builders | Build Your Future</title>
+<meta name="description" content="Harini Builders offers home construction, renovation and project planning for every budget.">
+<style>
+:root {
+  --black: #171717;
+  --white: #fff;
+  --grey: #737373;
+  --light: #f5f5f3;
+  --line: #e7e7e4;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--black);
+  background: var(--white);
+  line-height: 1.6;
+}
+button, input, select, textarea { font: inherit; }
+button, a { -webkit-tap-highlight-color: transparent; }
+a { color: inherit; text-decoration: none; }
+button { cursor: pointer; }
+img { display: block; width: 100%; object-fit: cover; }
+.container { width: min(1160px, 90%); margin: auto; }
+.eyebrow {
+  font-size: 11px; letter-spacing: 3px;
+  text-transform: uppercase; color: var(--grey);
+}
+h1, h2, h3 { line-height: 1.12; letter-spacing: -1px; }
+h2 { font-size: clamp(30px, 4vw, 47px); font-weight: 500; }
+.section { padding: 90px 0; }
+.section-heading { max-width: 660px; margin-bottom: 38px; }
+.section-heading h2 { margin: 13px 0; }
+.section-heading p { color: var(--grey); max-width: 570px; }
+.btn {
+  display: inline-flex; justify-content: center; align-items: center;
+  padding: 14px 22px; border: 1px solid var(--black);
+  background: var(--black); color: white; font-size: 13px;
+  transition: .2s; cursor: pointer;
+}
+.btn:hover { background: white; color: var(--black); }
+.btn-outline { background: transparent; color: var(--black); }
+.btn-outline:hover { background: var(--black); color: white; }
+header {
+  position: sticky; top: 0; z-index: 20;
+  background: rgba(255,255,255,.96); border-bottom: 1px solid var(--line);
+}
+.nav {
+  min-height: 76px; display: flex; align-items: center;
+  justify-content: space-between; gap: 24px;
+}
+.logo { font-size: 21px; font-weight: 800; letter-spacing: 1px; }
+.logo span { display: block; font-size: 9px; letter-spacing: 4px; font-weight: 400; }
+.nav-links { display: flex; align-items: center; gap: 26px; font-size: 12px; }
+.nav-links a:hover { opacity: .55; }
+.nav-actions { display: flex; align-items: center; gap: 10px; }
+.nav-actions button { font-size: 12px; padding: 10px 14px; }
+.menu-toggle { display: none; background: none; border: 0; font-size: 24px; }
+
+.hero {
+  min-height: 590px; display: flex; align-items: center;
+  background: linear-gradient(90deg, rgba(0,0,0,.73), rgba(0,0,0,.13)),
+  url("https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=2000&q=85") center/cover;
+  color: white;
+}
+.hero-content { padding: 90px 0; max-width: 680px; }
+.hero .eyebrow { color: #e3e3e3; }
+.hero h1 { font-size: clamp(42px, 7vw, 76px); font-weight: 500; margin: 23px 0; }
+.hero h1 em { font-family: Georgia, serif; font-weight: 400; }
+.hero p { max-width: 500px; color: #e5e5e5; margin-bottom: 28px; font-size: 15px; }
+.hero .btn { margin-right: 8px; margin-bottom: 8px; }
+.hero .btn-outline { color: white; border-color: white; }
+.hero .btn-outline:hover { color: var(--black); background: white; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid var(--line); }
+.stat { padding: 25px 15px; text-align: center; border-right: 1px solid var(--line); }
+.stat:last-child { border: 0; }
+.stat strong { display: block; font-size: 20px; font-weight: 500; }
+.stat span { font-size: 11px; color: var(--grey); }
+
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.card { border: 1px solid var(--line); background: white; }
+.card-image { height: 225px; overflow: hidden; background: var(--light); }
+.card-image img { height: 100%; transition: transform .4s; }
+.card:hover .card-image img { transform: scale(1.04); }
+.card-body { padding: 25px; }
+.card-body h3 { font-size: 24px; margin: 10px 0; }
+.card-body p { font-size: 13px; color: var(--grey); }
+.card-body ul { list-style: none; margin: 20px 0; }
+.card-body li { padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 12px; }
+.card-body li::before { content: "✓"; margin-right: 9px; }
+.card-body .btn { width: 100%; }
+.tag { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--grey); }
+.package-note { margin-top: 20px; font-size: 12px; color: var(--grey); }
+
+.services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 28px; }
+.service { padding: 25px 0; border-top: 1px solid var(--line); }
+.service .number { font-size: 11px; color: var(--grey); }
+.service h3 { font-size: 19px; margin: 13px 0 8px; }
+.service p { font-size: 13px; color: var(--grey); }
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 65px; align-items: center; }
+.about-image { height: 450px; background: var(--light); }
+.about-image img { height: 100%; }
+.about-copy p { color: var(--grey); margin: 20px 0; }
+.check-list { list-style: none; margin: 22px 0; }
+.check-list li { margin: 11px 0; font-size: 13px; }
+.check-list li::before { content: "✓"; margin-right: 12px; }
+
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.step { padding: 24px 18px; background: var(--light); }
+.step .num { font-size: 12px; color: var(--grey); }
+.step h3 { font-size: 18px; margin: 18px 0 10px; }
+.step p { font-size: 12px; color: var(--grey); }
+
+.contact-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 65px; }
+.contact-copy p { color: var(--grey); margin: 20px 0; }
+.form { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.field { display: flex; flex-direction: column; gap: 7px; }
+.field.full { grid-column: 1 / -1; }
+.field label { font-size: 12px; }
+.field input, .field select, .field textarea {
+  width: 100%; border: 1px solid #dededb; padding: 13px;
+  background: white; outline: none; border-radius: 0;
+}
+.field input:focus, .field select:focus, .field textarea:focus { border-color: var(--black); }
+.field textarea { min-height: 110px; resize: vertical; }
+.form .btn { grid-column: 1 / -1; }
+.notice { font-size: 11px; color: var(--grey); }
+
+footer { background: var(--black); color: white; padding: 42px 0 20px; }
+.footer-top { display: flex; justify-content: space-between; gap: 25px; padding-bottom: 30px; }
+footer p, footer a { font-size: 12px; color: #c8c8c8; }
+.footer-links { display: flex; gap: 20px; flex-wrap: wrap; }
+.footer-bottom { border-top: 1px solid #404040; padding-top: 18px; font-size: 11px; color: #aaa; }
+
+.modal {
+  position: fixed; inset: 0; z-index: 100; display: none;
+  align-items: center; justify-content: center; padding: 20px;
+  background: rgba(0,0,0,.6);
+}
+.modal.open { display: flex; }
+.modal-box { background: white; width: min(440px, 100%); padding: 32px; position: relative; }
+.modal-box h2 { font-size: 30px; margin: 12px 0; }
+.modal-box p { color: var(--grey); font-size: 13px; margin-bottom: 20px; }
+.modal-box .field { margin-bottom: 14px; }
+.close { position: absolute; top: 12px; right: 15px; border: 0; background: none; font-size: 25px; }
+.switch-auth { border: 0; background: none; text-decoration: underline; }
+#formMessage { margin-top: 12px; font-size: 12px; }
+.mobile-only { display: none; }
+
+@media(max-width: 850px) {
+  .nav-links { display: none; position: absolute; top: 76px; left: 0; right: 0;
+    background: white; padding: 24px 5%; border-bottom: 1px solid var(--line);
+    flex-direction: column; align-items: flex-start; gap: 18px; }
+  .nav-links.show { display: flex; }
+  .menu-toggle { display: block; }
+  .nav-actions .btn-outline { display: none; }
+  .cards { grid-template-columns: 1fr; }
+  .card-image { height: 280px; }
+  .services-grid { grid-template-columns: repeat(2, 1fr); }
+  .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 35px; }
+  .steps { grid-template-columns: repeat(2, 1fr); }
+  .about-image { height: 340px; }
+}
+@media(max-width: 520px) {
+  .section { padding: 65px 0; }
+  .logo { font-size: 17px; }
+  .nav-actions { gap: 4px; }
+  .nav-actions .btn { padding: 9px; }
+  .hero { min-height: 560px; }
+  .stats { grid-template-columns: 1fr; }
+  .stat { border-right: 0; border-bottom: 1px solid var(--line); }
+  .services-grid, .steps, .form { grid-template-columns: 1fr; }
+  .field.full { grid-column: auto; }
+  .footer-top { flex-direction: column; }
+  .modal-box { padding: 25px 20px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a class="logo" href="#home">HARINI BUILDERS<span>BUILD WITH CONFIDENCE</span></a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#home">Home</a>
+      <a href="#packages">Packages</a>
+      <a href="#services">Services</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="btn btn-outline" onclick="openAuth('login')">Log in</button>
+      <button class="btn" onclick="openAuth('signup')">Sign up</button>
+      <button class="menu-toggle" aria-label="Toggle navigation"
+        onclick="document.getElementById('navLinks').classList.toggle('show')">☰</button>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="container hero-content">
+    <div class="eyebrow">Construction · Renovation · Design</div>
+    <h1>Let's build a place<br>you can call <em>home.</em></h1>
+    <p>Thoughtful construction, reliable planning and beautiful spaces.
+       Discover the right building solution for your budget and your future.</p>
+    <a class="btn" href="#packages">Explore packages ↗</a>
+    <a class="btn btn-outline" href="#contact">Request an estimate</a>
+  </div>
+</section>
+
+<div class="container stats">
+  <div class="stat"><strong>01 — 03</strong><span>Packages for every budget</span></div>
+  <div class="stat"><strong>End to end</strong><span>Construction and renovation</span></div>
+  <div class="stat"><strong>Built around you</strong><span>Your needs, your priorities</span></div>
+</div>
+
+<section class="section" id="packages">
+  <div class="container">
+    <div class="section-heading">
+      <div class="eyebrow">Find your fit</div>
+      <h2>Three ways to build.<br>One place to begin.</h2>
+      <p>Choose the package that suits your vision. Every project can be customised
+         after discussing the site, design, materials and budget.</p>
+    </div>
+
+    <div class="cards">
+      <article class="card">
+        <div class="card-image">
+          <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=900&q=80"
+            alt="Contemporary luxury home" loading="lazy">
+        </div>
+        <div class="card-body">
+          <div class="tag">01 / Premium living</div>
+          <h3>Elite</h3>
+          <p>For clients looking for premium finishes, distinctive design and elevated comfort.</p>
+          <ul>
+            <li>Custom architectural design</li>
+            <li>Premium material options</li>
+            <li>Luxury interior possibilities</li>
+            <li>Detailed project planning</li>
+          </ul>
+          <button class="btn" onclick="choosePackage('Elite')">Enquire about Elite ↗</button>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-image">
+          <img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=900&q=80"
+            alt="Modern family home interior" loading="lazy">
+        </div>
+        <div class="card-body">
+          <div class="tag">02 / Balanced living</div>
+          <h3>Middle</h3>
+          <p>A practical balance of comfort, durable materials, good design and cost.</p>
+          <ul>
+            <li>Functional house layouts</li>
+            <li>Quality material choices</li>
+            <li>Essential interior options</li>
+            <li>Budget-conscious planning</li>
+          </ul>
+          <button class="btn" onclick="choosePackage('Middle')">Enquire about Middle ↗</button>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-image">
+          <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80"
+            alt="Simple modern residential house" loading="lazy">
+        </div>
+        <div class="card-body">
+          <div class="tag">03 / Essential living</div>
+          <h3>Affordable</h3>
+          <p>For clients who want a functional, comfortable home with careful spending.</p>
+          <ul>
+            <li>Simple, efficient floor plans</li>
+            <li>Cost-conscious materials</li>
+            <li>Essential finishes</li>
+            <li>Prioritised project requirements</li>
+          </ul>
+          <button class="btn" onclick="choosePackage('Affordable')">Enquire about Affordable ↗</button>
+        </div>
+      </article>
+    </div>
+    <p class="package-note">Package names describe service levels, not fixed prices. Final costs depend on location, plot size, built-up area, soil conditions, design, materials, labour and approvals. All specifications are subject to confirmation.</p>
+  </div>
+</section>
+
+<section class="section" id="services" style="background:var(--light)">
+  <div class="container">
+    <div class="section-heading">
+      <div class="eyebrow">What we do</div>
+      <h2>From the first plan<br>to the finishing touch.</h2>
+      <p>Explore services for new builds, existing properties and home improvements.</p>
+    </div>
+    <div class="services-grid">
+      <article class="service"><span class="number">01</span><h3>House Construction</h3><p>Plan a new home around your space, lifestyle and budget.</p></article>
+      <article class="service"><span class="number">02</span><h3>Home Renovation</h3><p>Refresh rooms, improve layouts and upgrade existing spaces.</p></article>
+      <article class="service"><span class="number">03</span><h3>Interior Improvements</h3><p>Explore finishes, storage, lighting and functional interiors.</p></article>
+      <article class="service"><span class="number">04</span><h3>Planning & Design</h3><p>Discuss floor plans, design preferences and project requirements.</p></article>
+      <article class="service"><span class="number">05</span><h3>Structural Consultation</h3><p>Arrange appropriate professional review for structural concerns.</p></article>
+      <article class="service"><span class="number">06</span><h3>Project Coordination</h3><p>Discuss scope, milestones, schedules and cost expectations.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="about">
+  <div class="container about-grid">
+    <div class="about-image">
+      <img src="https://images.unsplash.com/photo-1600607687644-c7171b42498f?auto=format&fit=crop&w=1100&q=80"
+        alt="Modern architecture with natural light" loading="lazy">
+    </div>
+    <div class="about-copy">
+      <div class="eyebrow">The Harini approach</div>
+      <h2>Good spaces begin with good conversations.</h2>
+      <p>Every home has a different purpose, budget and story. Our approach starts by
+         understanding what matters to you before discussing the right way forward.</p>
+      <ul class="check-list">
+        <li>Understand your needs and budget</li>
+        <li>Discuss suitable materials and design choices</li>
+        <li>Clarify the proposed scope and timeline</li>
+        <li>Keep project expectations transparent</li>
+      </ul>
+      <a class="btn" href="#contact">Talk about your project ↗</a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-heading">
+      <div class="eyebrow">A simple process</div>
+      <h2>Your project, step by step.</h2>
+    </div>
+    <div class="steps">
+      <article class="step"><div class="num">STEP 01</div><h3>Tell us your idea</h3><p>Share your requirements, location and approximate budget.</p></article>
+      <article class="step"><div class="num">STEP 02</div><h3>Discuss the plan</h3><p>Review the scope, site details and suitable design options.</p></article>
+      <article class="step"><div class="num">STEP 03</div><h3>Review the estimate</h3><p>Confirm the quotation, inclusions, exclusions and timeline.</p></article>
+      <article class="step"><div class="num">STEP 04</div><h3>Plan the work</h3><p>Proceed only after the agreement and required approvals.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="contact" style="background:var(--light)">
+  <div class="container contact-grid">
+    <div class="contact-copy">
+      <div class="eyebrow">Let's talk</div>
+      <h2>Have a project in mind?</h2>
+      <p>Tell us a little about your property and what you would like to build.
+         We'll use these details to prepare for an initial discussion.</p>
+      <p><strong>Harini Builders</strong><br>Construction · Renovation · Planning</p>
+      <p class="notice">Replace this text with the company's verified phone number,
+        email address and service location before publishing.</p>
+    </div>
+    <form class="form" id="enquiryForm">
+      <div class="field"><label for="fullName">Full name *</label><input id="fullName" name="fullName" required placeholder="Your name"></div>
+      <div class="field"><label for="phone">Phone number *</label><input id="phone" name="phone" type="tel" required placeholder="Your phone number"></div>
+      <div class="field"><label for="email">Email address</label><input id="email" name="email" type="email" placeholder="you@example.com"></div>
+      <div class="field"><label for="projectType">Project type *</label>
+        <select id="projectType" name="projectType" required>
+          <option value="">Choose a service</option>
+          <option>New house construction</option><option>Building construction</option>
+          <option>Home renovation</option><option>Interior improvements</option>
+          <option>Planning or consultation</option>
+        </select>
+      </div>
+      <div class="field"><label for="package">Preferred package *</label>
+        <select id="package" name="package" required>
+          <option value="">Select your budget level</option>
+          <option>Elite</option><option>Middle</option><option>Affordable</option><option>Not sure yet</option>
+        </select>
+      </div>
+      <div class="field"><label for="budget">Approximate budget</label>
+        <select id="budget" name="budget">
+          <option value="">Choose a range</option>
+          <option>Under ₹10 lakh</option><option>₹10–25 lakh</option>
+          <option>₹25–50 lakh</option><option>₹50 lakh–₹1 crore</option>
+          <option>Above ₹1 crore</option><option>Need guidance</option>
+        </select>
+      </div>
+      <div class="field full"><label for="location">Project location *</label><input id="location" name="location" required placeholder="City / town"></div>
+      <div class="field full"><label for="details">Tell us about your project</label><textarea id="details" name="details" placeholder="Plot size, built-up area, rooms, renovation needs..."></textarea></div>
+      <button class="btn" type="submit">Prepare enquiry ↗</button>
+      <p class="notice field full">Demo form: this does not send or save your information to a server.</p>
+      <p id="enquiryMessage" class="notice field full" role="status"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div><a class="logo" href="#home">HARINI BUILDERS<span>BUILD WITH CONFIDENCE</span></a><p style="margin-top:15px">Thoughtfully planned. Carefully built.</p></div>
+      <div class="footer-links"><a href="#packages">Packages</a><a href="#services">Services</a><a href="#about">About</a><a href="#contact">Contact</a><a href="#" onclick="openAuth('login');return false;">Customer login</a></div>
+    </div>
+    <div class="footer-bottom">© <span id="year"></span> Harini Builders. All rights reserved. <span style="float:right">Designed with care.</span></div>
+  </div>
+</footer>
+
+<div class="modal" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+  <div class="modal-box">
+    <button class="close" onclick="closeAuth()" aria-label="Close">&times;</button>
+    <div class="eyebrow">HARINI BUILDERS</div>
+    <h2 id="authTitle">Welcome back.</h2>
+    <p id="authDescription">Enter your details to continue.</p>
+    <form id="authForm">
+      <div class="field" id="nameField" style="display:none">
+        <label for="authName">Full name</label><input id="authName" autocomplete="name" placeholder="Your full name">
+      </div>
+      <div class="field">
+        <label for="authEmail">Email address</label><input id="authEmail" type="email" required autocomplete="email" placeholder="you@example.com">
+      </div>
+      <div class="field">
+        <label for="authPassword">Password</label><input id="authPassword" type="password" required minlength="8" autocomplete="current-password" placeholder="At least 8 characters">
+      </div>
+      <button class="btn" style="width:100%;margin-top:8px" id="authSubmit" type="submit">Log in</button>
+      <p id="formMessage" role="status"></p>
+    </form>
+    <p style="margin-top:18px"><span id="switchText">New here?</span>
+      <button class="switch-auth" id="switchAuth" onclick="switchAuthMode()">Create an account</button></p>
+    <p class="notice">Demo only: do not enter a real password. Authentication is not connected.</p>
+  </div>
+</div>
+
+<script>
+const modal = document.getElementById("authModal");
+let authMode = "login";
+
+document.getElementById("year").textContent = new Date().getFullYear();
+
+function openAuth(mode) {
+  authMode = mode;
+  updateAuthView();
+  modal.classList.add("open");
+  document.getElementById("formMessage").textContent = "";
+}
+function closeAuth() {
+  modal.classList.remove("open");
+}
+function switchAuthMode() {
+  authMode = authMode === "login" ? "signup" : "login";
+  updateAuthView();
+}
+function updateAuthView() {
+  const signup = authMode === "signup";
+  document.getElementById("authTitle").textContent = signup ? "Create your account." : "Welcome back.";
+  document.getElementById("authDescription").textContent = signup
+    ? "Set up your Harini Builders customer profile." : "Enter your details to continue.";
+  document.getElementById("nameField").style.display = signup ? "flex" : "none";
+  document.getElementById("authName").required = signup;
+  document.getElementById("authPassword").autocomplete = signup ? "new-password" : "current-password";
+  document.getElementById("authSubmit").textContent = signup ? "Create account" : "Log in";
+  document.getElementById("switchText").textContent = signup ? "Already have an account?" : "New here?";
+  document.getElementById("switchAuth").textContent = signup ? "Log in" : "Create an account";
+  document.getElementById("formMessage").textContent = "";
+}
+function choosePackage(name) {
+  document.getElementById("package").value = name;
+  document.getElementById("contact").scrollIntoView({ behavior: "smooth" });
+}
+
+document.getElementById("authForm").addEventListener("submit", function(event) {
+  event.preventDefault();
+  document.getElementById("formMessage").textContent =
+    "Demo only: connect a secure authentication service to enable real accounts.";
+});
+
+document.getElementById("enquiryForm").addEventListener("submit", function(event) {
+  event.preventDefault();
+  const form = event.currentTarget;
+  const data = new FormData(form);
+  const lines = [
+    "HARINI BUILDERS — PROJECT ENQUIRY",
+    "Name: " + data.get("fullName"),
+    "Phone: " + data.get("phone"),
+    "Email: " + (data.get("email") || "Not provided"),
+    "Project: " + data.get("projectType"),
+    "Package: " + data.get("package"),
+    "Budget: " + (data.get("budget") || "Not specified"),
+    "Location: " + data.get("location"),
+    "Details: " + (data.get("details") || "Not provided")
+  ];
+  const message = lines.join("\n");
+  const blob = new Blob([message], {type: "text/plain;charset=utf-8"});
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "harini-builders-enquiry.txt";
+  link.click();
+  URL.revokeObjectURL(url);
+  document.getElementById("enquiryMessage").textContent =
+    "Your enquiry summary was downloaded as a text file. It has not been sent to the company.";
+});
+
+modal.addEventListener("click", function(event) {
+  if (event.target === modal) closeAuth();
+});
+document.addEventListener("keydown", function(event) {
+  if (event.key === "Escape") closeAuth();
+});
+document.querySelectorAll("#navLinks a").forEach(link => {
+  link.addEventListener("click", () => document.getElementById("navLinks").classList.remove("show"));
+});
+</script>
+</body>
+</html>
